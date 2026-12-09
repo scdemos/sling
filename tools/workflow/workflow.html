@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Workflow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/tools/workflow/workflow.css">
+    <script src="https://da.live/nx/utils/sdk.js" type="module"></script>
+    <script src="/tools/workflow/workflow.js" type="module"></script>
+  </head>
+  <body>
+    <main id="app">
+      <header class="head">
+        <h2>Workflow</h2>
+        <a id="manage" class="manage" href="#" target="_blank" rel="noopener" hidden>Manage</a>
+      </header>
+      <div class="tabs" role="tablist" aria-label="Workflow views">
+        <button id="tab-workflow" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-workflow">Workflow</button>
+        <button id="tab-notifications" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-notifications" tabindex="-1">
+          Notifications <span id="inbox-count" class="count" hidden></span>
+        </button>
+      </div>
+      <div id="panel-workflow" role="tabpanel" aria-labelledby="tab-workflow">
+      <section id="status" aria-live="polite"></section>
+      <section id="active" hidden>
+        <div class="run-head">
+          <p id="active-info"></p>
+          <button id="stop" type="button" class="stop" title="Stop workflow" aria-label="Stop workflow">Stop</button>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Workflow progress" aria-valuemin="0">
+          <span id="progress-bar"></span>
+        </div>
+        <p id="progress-text" class="progress-text"></p>
+        <div id="active-steps" class="steps"></div>
+        <p id="approval-note" class="approval-note" role="status" hidden></p>
+        <div id="actions" class="actions">
+          <div class="action-row">
+            <button id="next" type="button">Execute step</button>
+            <button id="reject" type="button" class="secondary">Reject</button>
+          </div>
+        </div>
+        <form id="reject-form" class="reject-form" hidden>
+          <h3>Reject step</h3>
+          <label for="reject-to">Send back to</label>
+          <select id="reject-to"></select>
+          <label for="reject-comment">Comment</label>
+          <textarea id="reject-comment" rows="3" placeholder="Why is this being sent back?"></textarea>
+          <div class="action-row">
+            <button id="reject-confirm" type="submit">Reject</button>
+            <button id="reject-cancel" type="button" class="secondary">Cancel</button>
+          </div>
+        </form>
+      </section>
+      <section id="start-form">
+        <label for="workflow" class="sr-only">Workflow</label>
+        <select id="workflow" disabled><option value="">Select a workflow…</option></select>
+        <ol id="preview-steps" class="preview" hidden></ol>
+        <div id="start-fields" hidden>
+          <button id="start" type="button">Start new workflow</button>
+        </div>
+        <p id="msg" aria-live="polite"></p>
+      </section>
+      </div>
+      <div id="panel-notifications" role="tabpanel" aria-labelledby="tab-notifications" hidden>
+        <p id="inbox-empty" class="inbox-empty">No notifications.</p>
+        <ul id="inbox-list" class="inbox"></ul>
+      </div>
+    </main>
+  </body>
+</html>
